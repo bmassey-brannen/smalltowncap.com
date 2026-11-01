@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: read the repo, mint an OIDC token, publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; let a newer push finish rather than cancel it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Assemble static site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run full compliance and quality suite
+        run: |
+          set -euo pipefail
+          chmod +x tools/check.sh tools/config.sh
+          tools/check.sh
+
+      # Copy an explicit allowlist into _site. Anything not named here — the
+      # brief, tooling, workflows, git metadata — is never published.
+      - name: Stage publishable files
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.html 404.html robots.txt sitemap.xml site.webmanifest favicon.svg CNAME _site/
+          cp -R assets _site/assets
+          mkdir -p _site/principles
+          cp principles/index.html _site/principles/index.html
+          find _site -type f | sort
+
+      - name: Verify the custom domain
+        run: |
+          set -euo pipefail
+          test "$(cat _site/CNAME)" = "smalltowncap.com"
+
+      - name: Check for leaked private terms
+        run: |
+          set -euo pipefail
+          ! grep -rniE 'stc[ -]?os|command cent(er|re)|research terminal|trading desk|benbrannen' _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

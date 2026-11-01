@@ -1,0 +1,5 @@
+# smalltowncap.com
+User-agent: *
+Allow: /
+
+Sitemap: https://smalltowncap.com/sitemap.xml
