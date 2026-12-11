@@ -4,76 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small Town Capital</title>
-<meta name="description" content="Small Town Capital. Forming.">
-<meta name="theme-color" content="#0c1d15">
+<meta name="description" content="Small Town Capital builds tools, agents and systems from Georgia.">
+<meta name="theme-color" content="#1E3A2F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://smalltowncap.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Small Town Capital">
-<meta property="og:description" content="Forming.">
+<meta property="og:description" content="Tools, agents and systems, built in Georgia.">
 <meta property="og:url" content="https://smalltowncap.com/">
 <style>
-  html { background: #0c1d15; }
+  :root { --green: #1E3A2F; --pine: #31553F; --parchment: #F3EBDD; --gold: #C6A25A; }
+  * { box-sizing: border-box; }
+  html { background: var(--green); }
   body {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    background: #0c1d15;
-    color: #cfc9b8;
-    margin: 40px;
-    line-height: 1.5;
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 48px 24px;
+    background: var(--green); color: var(--parchment);
+    font: 18px/1.6 Georgia, 'Times New Roman', serif;
   }
-  a { color: #b4894a; }
-  h1 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin: 0 0 1.5rem;
-  }
-  hr {
-    border: 0;
-    border-top: 1px solid #2c4c3b;
-    max-width: 44ch;
-    margin: 2.5rem 0 1.5rem;
-  }
-  pre {
-    color: #7a8a7e;
-    font-size: 12px;
-    margin: 0;
-  }
+  main { width: 100%; max-width: 640px; margin: 0 auto; }
+  img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 0 32px -8px; }
+  h1 { font-size: clamp(2rem, 7vw, 2.9rem); font-weight: 400; letter-spacing: .03em; line-height: 1.15; margin: 0 0 10px; }
+  .home { color: var(--gold); margin: 0 0 32px; }
+  p { margin: 0 0 18px; }
+  a { color: var(--gold); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  hr { border: 0; border-top: 1px solid var(--pine); margin: 36px 0 18px; }
+  small { display: block; font: 13px/1.6 ui-sans-serif, system-ui, sans-serif; color: #cfd2c4; }
 </style>
 </head>
 <body>
-
 <!--
-███████╗    ████████╗     ██████╗
-██╔════╝    ╚══██╔══╝    ██╔════╝
-███████╗       ██║       ██║
-╚════██║       ██║       ██║
-███████║       ██║       ╚██████╗
-╚══════╝       ╚═╝        ╚═════╝
-
-                  ^
-                 / \
-                /   \
-               /  ^  \
-              / /   \ \
-             /_/_____\_\
-       ___________________________
-
   Most capital is allocated a long way from where it lands.
   This is an attempt at the other direction.
 -->
-
-<h1>Small Town Capital</h1>
-
-<p>Forming.</p>
-
-<hr>
-
-<pre>
-System Status: Pre-operational
-Last Updated: 2026-08-19 UTC
-Build: v0.1.0
-</pre>
-
+<main>
+  <img src="/ellie.png" width="910" height="395" alt="Ellie, the Small Town Capital spaniel">
+  <h1>Small Town Capital</h1>
+  <p class="home">Waynesboro, Georgia. Bird Dog Capital of the World.</p>
+  <p>A small company. I build tools, agents and systems from a home lab, mostly because I want to use them.</p>
+  <p>I write about what I'm building at <a href="https://benbrannen.com/blog/">benbrannen.com</a>.</p>
+  <hr>
+  <small>Small Town Capital LLC does not manage money for others, give investment advice or offer securities.</small>
+</main>
 </body>
 </html>
