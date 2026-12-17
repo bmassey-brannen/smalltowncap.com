@@ -1,0 +1,145 @@
+/* Small Town Capital — Design System v2.0 Print & Editorial Base
+ * Shared print-grade monograph & broadsheet rules (zero boxed SaaS cards).
+ */
+/* Give the 8 classic v1 themes matching tactile v2 washes & textures so ALL 40 themes render .stc-surface richly */
+[data-theme="Burke"] { --wash: var(--gradient-moss-light); --pattern: var(--texture-moss-light); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Signal"] { --wash: var(--gradient-autumn-ridge); --pattern: var(--texture-autumn-ridge); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Press"] { --wash: var(--gradient-persimmon-haze); --pattern: var(--texture-persimmon-haze); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Blueprint"] { --wash: var(--gradient-low-tide); --pattern: var(--texture-low-tide); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Mulberry"] { --wash: var(--gradient-plum-ember); --pattern: var(--texture-plum-ember); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Night"] { --wash: var(--gradient-harbor-dawn); --pattern: var(--texture-harbor-dawn); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Canopy"] { --wash: var(--gradient-kelp-forest); --pattern: var(--texture-kelp-forest); --strength: .78; --strip: clamp(36px,4vw,68px); }
+[data-theme="Graphite"] { --wash: var(--gradient-snow-country); --pattern: var(--texture-snow-country); --strength: .78; --strip: clamp(36px,4vw,68px); }
+
+@page {
+  size: letter;
+  margin: 0.55in 0.6in;
+}
+
+.stc-ribbon-full {
+  display: block;
+  width: 100%;
+  height: 56px;
+  background: linear-gradient(90deg, transparent 28%, var(--paper) 118%), var(--wash);
+  background-size: 100% 100%;
+}
+
+.stc-plate {
+  position: relative;
+  border: 1px solid var(--rule);
+  padding: 10px;
+  background: var(--paper);
+}
+.stc-plate-field {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 160px;
+}
+.stc-plate-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stc-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.stc-ledger th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.stc-ledger td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.stc-ledger th:first-child,
+.stc-ledger td:first-child { padding-left: 0; }
+.stc-ledger th:last-child,
+.stc-ledger td:last-child { padding-right: 0; }
+.stc-ledger .num { text-align: right; white-space: nowrap; }
+
+.stc-theme-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 24px;
+  font-size: 12px;
+}
+.stc-theme-bar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.stc-theme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.stc-theme-bar button,
+.stc-theme-bar select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.stc-theme-bar button:hover,
+.stc-theme-bar select:hover {
+  border-color: var(--accent);
+}
+.stc-theme-bar input[type="range"] {
+  accent-color: var(--accent);
+  width: 96px;
+}
+.stc-theme-hint {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .stc-theme-bar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+  }
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  tr, section, article, .stc-plate, details {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
