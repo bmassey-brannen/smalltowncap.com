@@ -1,0 +1,26 @@
+[data-theme="Burke"] { --paper: #F6F3EA; --ink: #12281F; --accent: #365D46; --panel: #E3E8DC; --wash: var(--gradient-moss-light); --pattern: var(--texture-moss-light); --strength: .78; }
+[data-theme="Signal"] { --paper: #F4F3EF; --ink: #171717; --accent: #BB3106; --panel: #E7E5DE; --wash: var(--gradient-autumn-ridge); --pattern: var(--texture-autumn-ridge); --strength: .78; }
+[data-theme="Press"] { --paper: #F6E7CD; --ink: #201A15; --accent: #A6340B; --panel: #EAD5B5; --wash: var(--gradient-persimmon-haze); --pattern: var(--texture-persimmon-haze); --strength: .78; }
+[data-theme="Blueprint"] { --paper: #EAF0F8; --ink: #0B1A38; --accent: #1746AD; --panel: #D5E2F4; --wash: var(--gradient-low-tide); --pattern: var(--texture-low-tide); --strength: .78; }
+[data-theme="Mulberry"] { --paper: #F8EBEB; --ink: #321A2A; --accent: #8F2151; --panel: #ECD7DE; --wash: var(--gradient-plum-ember); --pattern: var(--texture-plum-ember); --strength: .78; }
+[data-theme="Night"] { --paper: #121B22; --ink: #F2F0DF; --accent: #FFA856; --panel: #233440; --wash: var(--gradient-harbor-dawn); --pattern: var(--texture-harbor-dawn); --strength: .78; }
+[data-theme="Canopy"] { --paper: #112E29; --ink: #F5F1DD; --accent: #C8EB76; --panel: #24463D; --wash: var(--gradient-kelp-forest); --pattern: var(--texture-kelp-forest); --strength: .78; }
+[data-theme="Graphite"] { --paper: #202024; --ink: #F5F3FA; --accent: #C4ADFF; --panel: #34333D; --wash: var(--gradient-snow-country); --pattern: var(--texture-snow-country); --strength: .78; }
+@font-face{font-family:cormorant-garamond;font-weight:400;src:url(fonts/CormorantGaramond_400Regular.ttf)}
+@font-face{font-family:cormorant-garamond;font-weight:700;src:url(fonts/CormorantGaramond_700Bold.ttf)}
+
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper)}
+a,button,input,select{color:inherit;font:inherit}
+button,select,summary{cursor:pointer}
+button{background:none;border:none;padding:0}
+a,button{text-underline-offset:.3em}
+button:hover,a:hover,summary:hover{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
+footer{border-top:1px solid;padding:22px 0;margin-top:48px;font:13px monospace}
+select,input{background:var(--paper);padding:8px;border:1px solid}
+h1,h2,p{margin:0}
+small,.tag{font: bold 13px/1.5 monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+@font-face{font-family:dm-sans;font-weight:400;src:url(fonts/DMSans_400Regular.ttf)}
+@font-face{font-family:dm-sans;font-weight:700;src:url(fonts/DMSans_700Bold.ttf)}

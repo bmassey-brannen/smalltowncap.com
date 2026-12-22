@@ -1,26 +1,124 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-US" data-theme="Burke" data-stc-no-auto-switcher>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small Town Capital</title>
-<meta name="description" content="Small Town Capital — Private quantitative trading firm and applied software lab in Waynesboro, Georgia.">
-<meta name="theme-color" content="#1E3A2F">
+<title>Small Town Capital · Waynesboro, Georgia</title>
+<meta name="description" content="Small Town Capital is a venture studio and publisher in Waynesboro, Georgia, building exact, quiet tools for the people who do the checking.">
+<meta name="theme-color" content="#F6F3EA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://smalltowncap.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Small Town Capital">
-<meta property="og:description" content="Private quantitative trading firm and applied software lab built in Waynesboro, Georgia.">
+<meta property="og:description" content="A venture studio and publisher in Waynesboro, Georgia.">
 <meta property="og:url" content="https://smalltowncap.com/">
+<link rel="stylesheet" href="/stc-v2/themes.css">
+<link rel="stylesheet" href="/stc-v2/surfaces.css">
+<link rel="stylesheet" href="/stc-v2/print-editorial.css">
 <style>
-  :root { --green: #1E3A2F; --pine: #31553F; --parchment: #F3EBDD; --gold: #C6A25A; }
-  * { box-sizing: border-box; }
-  html { background: var(--green); }
-  body {
-    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-    justify-content: center; padding: 48px 24px;
-    background: var(--green); color: var(--parchment);
-    font: 18px/1.6 Georgia, 'Times New Roman', serif;
+  :root {
+    --rule: color-mix(in srgb, var(--ink) 28%, transparent);
+    --muted: color-mix(in srgb, var(--ink) 74%, var(--paper));
+    --gutter: max(2.5vw, 20px);
+    --display: cormorant-garamond, Georgia, serif;
+    --sans: dm-sans, ui-sans-serif, system-ui, sans-serif;
+  }
+  html { background: var(--paper); }
+  body { font: clamp(17px, 1.25vw, 21px)/1.55 Georgia, 'Times New Roman', serif; }
+  .wrap { padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
+
+  .ribbon { display: block; height: var(--strip, 48px); }
+  .ribbon.stc-surface {
+    background: linear-gradient(90deg, transparent 30%, var(--paper) 120%), var(--wash);
+    background-size: 100% 100%;
+  }
+
+  /* Masthead */
+  .masthead { padding-block: clamp(16px, 1.6vw, 28px); border-bottom: 2px solid var(--ink); }
+  .brand { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 24px); text-decoration: none; }
+  .brand:hover { text-decoration: none; color: inherit; }
+  .ellie {
+    flex: none; width: clamp(84px, 8.5vw, 150px); aspect-ratio: 910 / 395; background: var(--ink);
+    -webkit-mask: url(/ellie.png) center / contain no-repeat; mask: url(/ellie.png) center / contain no-repeat;
+  }
+  .brand-name { display: block; font: 700 clamp(1.7rem, 2.9vw, 3rem)/0.95 var(--display); letter-spacing: -0.035em; }
+  .brand-place { display: block; margin-top: 6px; font: 700 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .masthead nav { justify-content: flex-end; gap: 0; font: 700 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .masthead nav a { text-decoration: none; padding: 8px 0; }
+  .masthead nav a + a::before { content: "·"; padding-inline: 12px; color: var(--accent); }
+
+  /* Hero plate */
+  .plate { height: clamp(280px, 36vh, 420px); overflow: hidden; border-bottom: 1px solid var(--ink); }
+  .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .plate .halo { stroke: var(--paper); stroke-width: 5.5px; opacity: .85; }
+  .plate .line { stroke: var(--ink); stroke-width: 1.7px; }
+  .plate .ellie-plate {
+    position: absolute; z-index: 2; right: 7%; bottom: 7%; width: clamp(180px, 22vw, 380px); aspect-ratio: 910 / 395;
+    background: var(--paper); -webkit-mask: url(/ellie.png) center / contain no-repeat; mask: url(/ellie.png) center / contain no-repeat;
+  }
+
+  .kicker { font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .lede { display: grid; grid-template-columns: 18% 1fr; gap: 2vw; padding-block: clamp(32px, 4vw, 72px); }
+  .lede h1 { font: 700 clamp(2.4rem, 5.2vw, 5.6rem)/0.98 var(--display); letter-spacing: -0.04em; max-width: 17ch; }
+  .lede p { margin-top: 1.2em; max-width: 58ch; }
+  .lede .kicker { padding-top: .9em; }
+
+  section.band { border-top: 1px solid var(--ink); padding-block: clamp(32px, 3.6vw, 64px); }
+  .band-head { display: grid; grid-template-columns: 18% 1fr; gap: 2vw; align-items: baseline; margin-bottom: clamp(18px, 2vw, 32px); }
+  .band-head h2 { font: 700 clamp(1.9rem, 3.4vw, 3.4rem)/1 var(--display); letter-spacing: -0.03em; }
+
+  /* Ledger */
+  .ledger-band { background: var(--panel); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .ledger li { display: grid; grid-template-columns: 18% 1fr auto; gap: 2vw; align-items: baseline; padding-block: clamp(16px, 1.5vw, 26px); border-bottom: 1px solid var(--ink); }
+  .ledger .no { font: 700 13px/1 var(--sans); letter-spacing: .12em; color: var(--accent); }
+  .ledger h3 { margin: 0; font: 700 clamp(1.6rem, 2.4vw, 2.5rem)/1.02 var(--display); letter-spacing: -0.025em; }
+  .ledger p { margin: .35em 0 0; max-width: 62ch; color: var(--muted); }
+  .ledger .go { font: 700 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .ledger .go span { color: var(--muted); }
+
+  /* Publications list */
+  .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .index li { display: grid; grid-template-columns: 18% 1fr; gap: 2vw; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+  .index .kicker { font-size: 11px; padding-top: .35em; }
+  .index .also a { margin-right: 1.4em; display: inline-block; }
+
+  /* Principles */
+  .principles { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--ink); padding-block: clamp(14px, 1.3vw, 22px); }
+  summary { list-style: none; display: grid; grid-template-columns: 18% 1fr auto; gap: 2vw; align-items: baseline; font: 700 clamp(1.4rem, 2.1vw, 2.2rem)/1.1 var(--display); letter-spacing: -0.02em; }
+  summary::-webkit-details-marker { display: none; }
+  summary .no { font: 700 13px/1 var(--sans); letter-spacing: .12em; color: var(--accent); }
+  summary::after { content: "+"; font: 700 20px/1 var(--sans); color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  details p { margin: .8em 0 0 calc(18% + 2vw); max-width: 60ch; }
+
+  .contact { display: grid; grid-template-columns: 18% 1fr; gap: 2vw; }
+  .contact p { max-width: 60ch; }
+  .contact p + p { margin-top: .8em; }
+
+  .colophon { border-top: 2px solid var(--ink); margin-top: clamp(32px, 3vw, 56px); padding-block: 22px 28px; font: 13px/1.6 var(--sans); }
+  .colophon small { display: block; font: 400 12px/1.6 var(--sans); text-transform: none; letter-spacing: 0; color: var(--muted); max-width: 90ch; margin-top: 6px; }
+  .stc-theme-bar { font-family: var(--sans); border-top-color: var(--ink); }
+
+  @media (max-width: 720px) {
+    .masthead { gap: 14px; }
+    .masthead nav { justify-content: space-between; width: 100%; font-size: 11px; letter-spacing: .06em; }
+    .masthead nav a + a::before { content: none; }
+    .lede, .band-head, .ledger li, .index li, .contact { grid-template-columns: 1fr; gap: 8px; }
+    summary { grid-template-columns: auto 1fr auto; gap: 14px; }
+    details p { margin-left: 0; }
+    .plate .ellie-plate { right: 4%; width: 52vw; }
+    .stc-theme-bar { padding: 8px 12px; }
+    .stc-theme-bar .stc-theme-hint:last-child { display: none; }
+    .stc-theme-bar select { max-width: 46vw; }
+  }
+  @media print {
+    body { font-size: 11pt; }
+    .plate { height: 2.4in; }
+    .ledger-band { margin-inline: 0; }
+    summary::after { content: none; }
+    a { text-decoration: none; }
   }
   main { width: 100%; max-width: 640px; margin: 0 auto; }
   img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 0 32px -8px; }
@@ -39,15 +137,123 @@
   Most capital is allocated a long way from where it lands.
   This is an attempt at the other direction.
 -->
-<main>
-  <img src="/ellie.png" width="910" height="395" alt="Ellie, the Small Town Capital spaniel">
-  <h1>Small Town Capital</h1>
-  <p class="home">Waynesboro, Georgia. Bird Dog Capital of the World.</p>
-  <p>A private quantitative trading firm and applied software lab. We run systematic proprietary capital alongside practical analytics kits, workbooks, and public-record tools built on our own compute.</p>
-  <h2><a href="https://apps.smalltowncap.com/">STC Foundry Marketplace</a></h2>
-  <p>Downloadable Excel, Google Sheets, SQL, BigQuery, and BI analytics kits with instant automated delivery — launching soon.</p>
-  <hr>
-  <small>Small Town Capital LLC deploys private proprietary capital only; it does not manage outside money, give investment advice, or offer securities. Commercial digital products are informational only.</small>
+<div class="stc-surface ribbon" aria-hidden="true"></div>
+
+<header class="wrap masthead">
+  <a class="brand" href="/" aria-label="Small Town Capital, home">
+    <span class="ellie" role="img" aria-label="Ellie, the Small Town Capital spaniel"></span>
+    <span><span class="brand-name">Small Town Capital</span><span class="brand-place">Waynesboro, Georgia</span></span>
+  </a>
+  <nav aria-label="Primary"><a href="#ventures">Ventures</a><a href="#publications">Publications</a><a href="#principles">Principles</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="stc-surface plate" aria-hidden="true">
+  <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id="plate-art">
+        <circle cx="760" cy="140" r="44" opacity=".6"/>
+        <path d="M0 292 H1440"/>
+        <path d="M0 292 l22-30 18 22 20-38 22 30 18-24 24 34 20-28 22 26 18-40 22 36 20-22 22 28 18-32 22 30 22-20 20 26 V292 M1050 292 l20-26 22 22 18-34 22 28 20-22 22 30 20-36 24 32 20-24 22 28 18-30 22 26 22-20 20 28 18-26 20 30 22-24 20 26 22-30 24 34 20-22 18 24 22-28 V292" opacity=".8"/>
+        <path transform="translate(210 0)" d="M300 292 V214 H420 V292 M310 214 L360 188 L410 214 M326 292 V226 M346 292 V226 M374 292 V226 M394 292 V226 M300 226 H420 M352 188 V164 M368 188 V164 M346 164 H374 M360 164 V146 M352 154 a8 8 0 1 0 16 0"/>
+        <path d="M720 292 L-240 420 M720 292 L80 420 M720 292 L400 420 M720 292 L720 420 M720 292 L1040 420 M720 292 L1360 420 M720 292 L1680 420" opacity=".6"/>
+        <path d="M0 328 H1440 M0 372 H1440" opacity=".45" stroke-dasharray="2 9"/>
+        <path transform="translate(-300 0)" d="M1180 292 V196 M1232 292 V196 M1180 240 L1232 270 M1232 240 L1180 270 M1170 196 H1242 M1168 196 C1168 160 1244 160 1244 196 M1206 166 V150"/>
+        <path transform="translate(230 0)" d="M560 292 V250 M548 262 H572 M600 292 V252 M588 264 H612 M560 254 Q580 264 600 256 M600 256 Q680 268 760 258" opacity=".8"/>
+        <path d="M90 96 H130 M112 108 H150 M1320 70 H1356 M1338 82 H1372" opacity=".5"/>
+      </g>
+    </defs>
+    <use href="#plate-art" class="halo"/>
+    <use href="#plate-art" class="line"/>
+  </svg>
+  <span class="ellie-plate"></span>
+</div>
+
+<main class="wrap">
+  <section class="lede" id="firm" aria-labelledby="lede-title">
+    <span class="kicker">Burke County, Georgia</span>
+    <div>
+      <h1 id="lede-title">A venture studio and publisher in Waynesboro, Georgia.</h1>
+      <p>Small Town Capital builds small, exact tools for the people who do the checking: accountants closing the books, brokers clearing a shipment, neighbours reading a permit notice. We build them here, on our own equipment, and publish what we learn along the way.</p>
+    </div>
+  </section>
+
+  <section class="band ledger-band" id="ventures" aria-labelledby="ventures-title">
+    <div class="band-head"><span class="kicker">The Ledger</span><h2 id="ventures-title">Venture Studio &amp; Publications</h2></div>
+    <ol class="ledger">
+      <li>
+        <span class="no">01</span>
+        <div><h3>TieOut Catch-Up</h3><p>Local, penny-exact bank and credit-card reconciliation for CPAs catching up a client's books.</p></div>
+        <a class="go" href="https://tieout.smalltowncap.com">tieout.smalltowncap.com ↗</a>
+      </li>
+      <li>
+        <span class="no">02</span>
+        <div><h3>DocMatch</h3><p>A pre-filing discrepancy cross-checker for customs brokers. Four documents, six CSV profiles, zero retention.</p></div>
+        <span class="go"><span>In studio</span></span>
+      </li>
+      <li>
+        <span class="no">03</span>
+        <div><h3>PrePermit Radar</h3><p>Verified Georgia EPD and Virginia DEQ environmental and energy permit notices, read before the comment window closes.</p></div>
+        <a class="go" href="https://radar.smalltowncap.com">radar.smalltowncap.com ↗</a>
+      </li>
+      <li>
+        <span class="no">04</span>
+        <div><h3>Grid South</h3><p>A regional broadsheet on Southeast power, land and county filings.</p></div>
+        <span class="go"><span>Publication</span></span>
+      </li>
+      <li>
+        <span class="no">05</span>
+        <div><h3>Fieldstow</h3><p>A structured commuter carry brand, and the logistics underwriting program behind it.</p></div>
+        <span class="go"><span>In studio</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band" id="publications" aria-labelledby="pubs-title">
+    <div class="band-head"><span class="kicker">Publications</span><h2 id="pubs-title">Reading room</h2></div>
+    <ul class="index">
+      <li><span class="kicker">Broadsheet</span><span><strong>Grid South</strong> · power, land and county filings across the Southeast.</span></li>
+      <li><span class="kicker">Dispatch</span><span><a href="https://apps.smalltowncap.com/dispatch">Small Town Dispatch</a> · notes from the studio.</span></li>
+      <li><span class="kicker">Field guides</span><span><a href="/guides/">Public-record field guides</a> · Southeast county land, used-car safety and small-business contract guides.</span></li>
+      <li><span class="kicker">Also from the studio</span><span class="also"><a href="https://apps.smalltowncap.com/hoa">HOA Packet X-Ray</a><a href="https://apps.smalltowncap.com/land">LandXRay</a><a href="https://apps.smalltowncap.com/solar">SolarQuote X-Ray</a><a href="https://apps.smalltowncap.com/auto">AutoXRay</a></span></li>
+    </ul>
+  </section>
+
+  <section class="band" id="principles" aria-labelledby="principles-title">
+    <div class="band-head"><span class="kicker">Correspondence</span><h2 id="principles-title">Principles</h2></div>
+    <div class="principles">
+      <details>
+        <summary><span class="no">01</span><span>Build where the checking happens</span></summary>
+        <p>Most capital is allocated a long way from where it lands. We start with the people closest to the paperwork (the CPA at month-end, the broker before filing, the neighbour reading a notice) and build the tool they would have built for themselves.</p>
+      </details>
+      <details>
+        <summary><span class="no">02</span><span>Exact, or not at all</span></summary>
+        <p>A reconciliation that is off by a penny is not finished. A permit notice that has not been verified is not news. We would rather ship one narrow thing that is right than a broad thing that is nearly right.</p>
+      </details>
+      <details>
+        <summary><span class="no">03</span><span>Small, local and patient</span></summary>
+        <p>We keep the studio small, run on our own equipment, keep client files off other people's servers wherever we can, and let each venture earn the next one. Waynesboro is the Bird Dog Capital of the World; we try to work like a good bird dog: steady, close and honest about what we find.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="contact-title">
+    <span class="kicker" id="contact-title">Contact</span>
+    <div>
+      <p>Small Town Capital LLC · Waynesboro, Burke County, Georgia.</p>
+      <p>Correspondence by introduction for now. Ben Brannen writes about what the studio is building at <a href="https://benbrannen.com/blog/">benbrannen.com</a>.</p>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <span>© Small Town Capital LLC · Waynesboro, Georgia · Bird Dog Capital of the World</span>
+    <small>Small Town Capital LLC does not manage money for others, give investment advice or offer securities. Software tools are informational only.</small>
+  </footer>
 </main>
+
+<script src="/stc-v2/switcher.js"></script>
+<script>
+  window.STCSwitcher.init({ defaultTheme: "Burke", defaultStrength: 0.78, storageKey: "stc-theme:smalltowncap", label: "Colorway" });
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+</script>
 </body>
 </html>
