@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small Town Capital · Waynesboro, Georgia</title>
-<meta name="description" content="Small Town Capital LLC is Ben Brannen's private options research, software, and infrastructure operation in Waynesboro, Burke County, Georgia.">
+<title>Small Town Capital LLC · Waynesboro, Georgia</title>
+<meta name="description" content="Small Town Capital LLC is a private Georgia company building toward a long-term investment office across capital, systems, implementation, and place.">
+<link rel="icon" href="favicon.svg">
 <style>
   @font-face {
     font-family: "Source Serif 4";
@@ -34,40 +35,66 @@
     font-style: normal;
     font-display: swap;
   }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
 
   :root {
-    --paper: #FFFFFF;
-    --ink: #141514;
-    --ink-soft: #3B3E3C;
-    --muted: #6E726F;
-    --rule: #E4E4DF;
-    --rule-strong: #141514;
-    --pine: #1E4332;
-    --rail: 196px;
-    --gutter: 44px;
+    --paper: #F6F3EB;
+    --card: #FBF9F4;
+    --tint: #EFECE2;
+    --ink: #151816;
+    --ink-body: #2E3330;
+    --muted: #616763;
+    --pine: #1E3A2F;
+    --pine-deep: #152B22;
+    --gold: #A98643;
+    --gold-ink: #7B5E25;
+    --rule: #D6D0C2;
+    --rule-strong: #1E3A2F;
+    --rail-w: 232px;
     --serif: "Source Serif 4", Georgia, serif;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
   html {
+    scroll-behavior: smooth;
     background: var(--paper);
     color: var(--ink);
-    scroll-behavior: smooth;
   }
+
   body {
     margin: 0;
-    padding: 0 28px 88px;
     background: var(--paper);
     color: var(--ink);
-    font: 400 17.5px/1.68 var(--serif);
+    font: 400 16px/1.64 var(--sans);
     -webkit-font-smoothing: antialiased;
   }
+
+  img { display: block; max-width: 100%; }
 
   a {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: #C7C7C0;
+    text-decoration-color: var(--gold);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     transition: color 140ms ease, text-decoration-color 140ms ease;
@@ -77,472 +104,1110 @@
     text-decoration-color: var(--pine);
   }
 
-  .canvas {
-    max-width: 980px;
-    margin: 0 auto;
+  a:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
   }
 
-  /* Quiet Top Masthead */
-  header.masthead {
+  /* =====================================================================
+     DIRECTION A/B BLEND SHELL:
+     Direction B Sticky Left Rail + Direction A Georgia Ledger Paper
+     ===================================================================== */
+  .office-shell {
+    max-width: 1420px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--paper);
+  }
+
+  @media (min-width: 1460px) {
+    .office-shell {
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+  }
+
+  /* Left Sticky Navigation Rail (Direction B structure, Direction A ledger palette) */
+  .index-rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: var(--rail-w);
+    border-right: 1.5px solid var(--rule-strong);
+    background: var(--card);
+    padding: 26px 20px 22px;
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: baseline;
     gap: 20px;
-    padding: 40px 0 18px;
+    overflow-y: auto;
+  }
+
+  .rail-brand {
+    display: block;
+    text-decoration: none;
+    padding-bottom: 16px;
     border-bottom: 1.5px solid var(--rule-strong);
   }
-  .wordmark {
-    display: inline-flex;
+
+  .brand-mark {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    font: 600 14px/1 var(--sans);
-    letter-spacing: 0.05em;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .brand-mark span:nth-child(1) { width: 22px; height: 7px; background: var(--pine); display: block; }
+  .brand-mark span:nth-child(2) { width: 12px; height: 7px; background: var(--gold); display: block; }
+  .brand-mark span:nth-child(3) { width: 7px; height: 7px; background: var(--ink); display: block; }
+
+  .rail-wordmark {
+    display: block;
+    font: 600 13px/1.25 var(--sans);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink);
   }
-  .wordmark-dot {
-    width: 7px;
-    height: 7px;
-    background: var(--pine);
-    display: inline-block;
-    transform: translateY(-0.5px);
-  }
-  nav.nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    font: 500 13.5px/1 var(--sans);
-  }
-  nav.nav a {
-    text-decoration: none;
+
+  .rail-loc {
+    display: block;
+    margin-top: 6px;
+    font: 400 10px/1.5 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--muted);
   }
-  nav.nav a:hover { color: var(--pine); }
 
-  /* Locked Two-Column Swiss Editorial Grid (Every Band Shares One Rail) */
-  .band {
+  .rail-nav-heading {
+    margin: 16px 0 8px;
+    font: 700 10px/1 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rail-link {
     display: grid;
-    grid-template-columns: var(--rail) minmax(0, 1fr);
-    gap: 16px var(--gutter);
-    padding: 44px 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: start;
+    grid-template-columns: 22px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 7px;
+    text-decoration: none;
+    font: 500 11px/1.2 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-body);
+    border-left: 2px solid transparent;
   }
-  .band.hero {
-    padding: 52px 0 48px;
+  .rail-link:hover {
+    background: var(--paper);
+    color: var(--pine);
   }
-  .band.last {
-    border-bottom: 0;
-    padding-bottom: 36px;
+  .rail-link.is-active {
+    border-left-color: var(--pine);
+    background: var(--paper);
+    color: var(--pine);
+    font-weight: 700;
+  }
+  .rail-num { color: var(--gold-ink); font-size: 10px; }
+
+  .rail-bottom {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  .rail-label {
-    padding-top: 5px;
-    font: 600 11.5px/1.35 var(--sans);
-    letter-spacing: 0.13em;
+  .rail-ellie-box {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-ellie {
+    width: 106px;
+    height: auto;
+    opacity: 0.94;
+  }
+
+  .rail-meta {
+    font: 400 10px/1.55 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rail-meta strong { color: var(--pine); font-weight: 700; display: block; margin-bottom: 2px; }
+  .rail-meta a { color: var(--pine); font-weight: 700; text-decoration: none; }
+  .rail-meta a:hover { text-decoration: underline; }
+
+  /* =====================================================================
+     MAIN LEDGER CANVAS
+     ===================================================================== */
+  .ledger-canvas {
+    min-width: 0;
+    background: var(--paper);
+  }
+
+  .band {
+    padding: 46px 56px 52px;
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+  .band--hero {
+    padding-top: 24px;
+    padding-bottom: 50px;
+  }
+  .band--last {
+    border-bottom: 0;
+    padding-bottom: 44px;
+  }
+
+  .press-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 18px;
+    padding-bottom: 11px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    font: 400 10.5px/1.3 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .press-top-bar strong { color: var(--pine); font-weight: 700; }
+
+  /* Direction B Specimen Tag in Direction A Colors */
+  .specimen {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--rule-strong);
+    background: var(--card);
+    padding: 4px 10px;
+    font: 700 10.5px/1.1 var(--mono);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--pine);
   }
+  .swatch { width: 8px; height: 8px; display: inline-block; flex-shrink: 0; }
+  .swatch--pine { background: var(--pine); }
+  .swatch--gold { background: var(--gold); }
+  .swatch--ink { background: var(--ink); }
 
-  /* Left Rail Mark in Hero (Single Ellie, Zero Duplication) */
-  .hero-rail {
+  /* Section Header Spread (Direction B editorial structure) */
+  .band-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px 40px;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+  .band-title {
+    margin: 14px 0 0;
+    font: 600 clamp(1.75rem, 2.7vw, 2.35rem)/1.12 var(--serif);
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+  .band-summary {
+    margin: 0;
+    font: 400 15px/1.6 var(--sans);
+    color: var(--muted);
+    max-width: 48ch;
+  }
+
+  /* =====================================================================
+     01. HERO SPREAD
+     ===================================================================== */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    gap: 32px 44px;
+    align-items: start;
+  }
+  .hero-left {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    padding-top: 6px;
+    gap: 18px;
   }
-  .hero-ellie {
-    width: 148px;
-    height: auto;
-    display: block;
-    opacity: 0.94;
-  }
-  .hero-place {
-    font: 500 12.5px/1.45 var(--sans);
-    color: var(--muted);
-  }
-
-  /* Hero Main Column */
-  .hero-main h1 {
-    margin: 0 0 20px;
-    font: 600 clamp(2.25rem, 4.1vw, 3.25rem)/1.08 var(--serif);
-    letter-spacing: -0.025em;
-    max-width: 17ch;
-  }
-  .hero-main p {
+  .hero-h1 {
     margin: 0;
-    font: 400 19px/1.66 var(--serif);
-    color: var(--ink-soft);
+    font: 600 clamp(2.25rem, 3.9vw, 3.35rem)/1.06 var(--serif);
+    letter-spacing: -0.026em;
+    color: var(--ink);
+    max-width: 18ch;
+  }
+  .ledger-rule {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 78px 36px 1fr;
+    gap: 5px;
+    height: 4px;
+  }
+  .ledger-rule span:nth-child(1) { background: var(--pine); }
+  .ledger-rule span:nth-child(2) { background: var(--gold); }
+  .ledger-rule span:nth-child(3) { background: var(--rule); height: 1px; align-self: center; }
+
+  .hero-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     max-width: 56ch;
   }
-
-  /* Ventures Ledger (Aligned Flush to Content Rail) */
-  .ledger {
-    list-style: none;
+  .hero-prose p {
     margin: 0;
-    padding: 0;
+    font: 400 18px/1.66 var(--serif);
+    color: var(--ink-body);
   }
-  .ledger li {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    gap: 6px 18px;
-    align-items: baseline;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .ledger li:first-child { padding-top: 0; }
-  .ledger li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .ledger-no {
-    font: 600 12px/1 var(--sans);
-    color: var(--pine);
-    font-variant-numeric: tabular-nums;
-  }
-  .ledger h2 {
-    margin: 0 0 4px;
-    font: 600 20px/1.25 var(--serif);
-    letter-spacing: -0.015em;
-  }
-  .ledger p {
-    margin: 0;
-    font: 400 16px/1.58 var(--serif);
-    color: var(--ink-soft);
+  .hero-thesis {
+    width: 100%;
     max-width: 52ch;
-  }
-  .ledger-go {
-    font: 500 12.5px/1 var(--sans);
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .ledger-go a {
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .ledger-go a:hover {
+    padding: 13px 16px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--pine);
+    font: 600 16.5px/1.48 var(--serif);
     color: var(--pine);
-    text-decoration: underline;
   }
 
-  /* Reading Room (Aligned Flush to Same Content Rail) */
-  .pub-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .pub-list li {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .pub-list li:first-child { padding-top: 0; }
-  .pub-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .pub-head {
+  /* Hero Right Crest + Status Folio */
+  .hero-folio {
+    border: 1.5px solid var(--rule-strong);
+    background: var(--card);
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .folio-bar {
+    display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 6px 16px;
-    margin-bottom: 4px;
-  }
-  .pub-title {
-    font: 600 18px/1.3 var(--serif);
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .pub-title:hover {
-    color: var(--pine);
-    text-decoration: underline;
-  }
-  .pub-kind {
-    font: 500 11.5px/1 var(--sans);
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--rule);
+    font: 700 10px/1.2 var(--mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--pine);
+    background: var(--tint);
   }
-  .pub-desc {
-    margin: 0;
-    font: 400 15.5px/1.58 var(--sans);
-    color: var(--ink-soft);
-    max-width: 58ch;
-  }
-  .also-links {
-    margin-top: 6px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    font: 400 14.5px/1.6 var(--sans);
-  }
-
-  /* Principles (Aligned Flush to Same Content Rail) */
-  .principles details {
-    padding: 16px 0;
+  .folio-crest {
+    padding: 24px 20px 20px;
     border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
   }
-  .principles details:first-child { padding-top: 0; }
-  .principles details:last-child { border-bottom: 0; padding-bottom: 0; }
-  summary {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    gap: 18px;
-    align-items: baseline;
-    cursor: pointer;
-    font: 600 19px/1.28 var(--serif);
-    color: var(--ink);
+  .folio-crest img {
+    width: 162px;
+    height: auto;
+    opacity: 0.95;
   }
-  summary::-webkit-details-marker { display: none; }
-  summary .no {
-    font: 600 12px/1 var(--sans);
+  .folio-crest span {
+    font: 600 11px/1.45 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--pine);
   }
-  summary::after {
-    content: "+";
-    font: 400 19px/1 var(--sans);
+  .folio-specs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .folio-specs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    font: 400 11px/1.4 var(--mono);
+  }
+  .folio-specs li:last-child { border-bottom: 0; }
+  .folio-specs small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .folio-specs strong { color: var(--ink); font-weight: 700; text-align: right; }
+
+  /* =====================================================================
+     02. FOUR CONNECTED AREAS (DIRECTION A LEDGER PLATES)
+     ===================================================================== */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .pillar {
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+  }
+  .pillar-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--tint);
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pillar-num { color: var(--pine); }
+  .pillar-status {
+    padding: 2px 6px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    background: var(--card);
+  }
+  .pillar-status--active { border-color: var(--pine); color: var(--pine); }
+  .pillar-status--future { border-color: var(--gold); color: var(--gold-ink); }
+
+  .pillar-vis {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .pillar-vis svg { width: 100%; height: 84px; display: block; }
+
+  .pillar-body {
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pillar-body h3 {
+    margin: 0;
+    font: 600 22px/1.2 var(--serif);
+    color: var(--ink);
+  }
+  .pillar-body p {
+    margin: 0;
+    font: 400 15px/1.62 var(--sans);
+    color: var(--ink-body);
+  }
+
+  /* =====================================================================
+     03. CURRENT WORK (DIRECTION B RESEARCH TABLE + DIRECTION A PLATES)
+     ===================================================================== */
+  .table-wrap { overflow-x: auto; margin-bottom: 28px; }
+  table.research-ledger {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+  }
+  table.research-ledger th,
+  table.research-ledger td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.research-ledger th {
+    background: var(--tint);
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--pine);
+    border-bottom: 1.5px solid var(--rule-strong);
+  }
+  table.research-ledger tr:last-child td { border-bottom: 0; }
+  .rl-no {
+    font: 700 11px/1.4 var(--mono);
+    color: var(--gold-ink);
+    width: 46px;
+    white-space: nowrap;
+  }
+  .rl-name {
+    font: 600 17px/1.3 var(--serif);
+    color: var(--ink);
+    width: 240px;
+  }
+  .rl-desc {
+    font: 400 14.5px/1.58 var(--sans);
+    color: var(--ink-body);
+  }
+  .rl-desc code {
+    font: 400 13px/1 var(--mono);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 1px 5px;
+    color: var(--pine);
+  }
+  .rl-stage {
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pine);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .plates-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .plate {
+    margin: 0;
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+  }
+  .plate-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--tint);
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pine);
+  }
+  .plate img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-bottom: 1px solid var(--rule);
+  }
+  .plate figcaption {
+    padding: 10px 12px 12px;
+    font: 400 13px/1.5 var(--sans);
     color: var(--muted);
   }
-  details[open] summary::after { content: "-"; }
-  details p {
-    margin: 10px 0 2px 52px;
-    max-width: 56ch;
-    font: 400 16px/1.64 var(--serif);
-    color: var(--ink-soft);
+
+  /* =====================================================================
+     04. FIELD NOTES & FOUNDER'S WORKSHOP (DIRECTION B RESEARCH SPLIT)
+     ===================================================================== */
+  .research-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.78fr);
+    gap: 24px 32px;
+    align-items: start;
   }
 
-  /* Contact */
-  .contact-copy p {
-    margin: 0 0 12px;
-    max-width: 56ch;
-    font: 400 17px/1.62 var(--serif);
-    color: var(--ink-soft);
+  table.notes-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--rule-strong);
   }
-  .contact-copy p:last-child { margin-bottom: 0; }
+  table.notes-table td {
+    padding: 15px 12px 15px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .nt-date {
+    width: 96px;
+    font: 500 11px/1.4 var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nt-title {
+    font: 600 17.5px/1.3 var(--serif);
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nt-title:hover { color: var(--pine); text-decoration: underline; }
+  .nt-desc {
+    margin: 4px 0 0;
+    font: 400 14px/1.55 var(--sans);
+    color: var(--muted);
+  }
+  .nt-go {
+    width: 118px;
+    text-align: right;
+    font: 700 10px/1.4 var(--mono);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--pine);
+    white-space: nowrap;
+  }
 
-  /* Quiet Colophon */
-  footer.foot {
-    padding-top: 22px;
+  .founder-card {
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+  }
+  .founder-card-bar {
+    padding: 8px 14px;
+    background: var(--pine);
+    color: #F6F3EB;
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .founder-card-body {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .founder-card-body h3 {
+    margin: 0;
+    font: 600 21px/1.2 var(--serif);
+    color: var(--ink);
+  }
+  .founder-card-body p {
+    margin: 0;
+    font: 400 14.5px/1.6 var(--sans);
+    color: var(--ink-body);
+  }
+  .btn-pine {
+    margin-top: 4px;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--pine);
+    color: #F6F3EB;
+    text-decoration: none;
+    font: 700 10.5px/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn-pine:hover { background: var(--ink); color: #F6F3EB; }
+
+  /* =====================================================================
+     05. FUTURE HORIZON & COLOPHON
+     ===================================================================== */
+  .future-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 64ch;
+    margin-bottom: 24px;
+  }
+  .future-prose p {
+    margin: 0;
+    font: 400 17.5px/1.68 var(--serif);
+    color: var(--ink-body);
+  }
+
+  .horizons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 34px;
+  }
+  .horizon {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 2.5px solid var(--pine);
+    padding: 15px 16px 16px;
+  }
+  .horizon small {
+    display: block;
+    font: 700 10px/1 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 6px;
+  }
+  .horizon strong {
+    display: block;
+    font: 600 17px/1.25 var(--serif);
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .horizon span {
+    font: 400 14px/1.55 var(--sans);
+    color: var(--muted);
+  }
+
+  footer.colophon {
+    padding-top: 20px;
     border-top: 1.5px solid var(--rule-strong);
     display: flex;
     flex-direction: column;
     gap: 8px;
-    font: 400 13px/1.5 var(--sans);
+    font: 400 13px/1.55 var(--sans);
     color: var(--muted);
   }
-  .foot-top {
+  .colophon-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px 24px;
+    gap: 8px 20px;
+    color: var(--ink);
+    font-weight: 500;
   }
-  .foot-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-  .foot-links a {
+  .colophon-top a {
+    color: var(--pine);
+    font-weight: 600;
     text-decoration: none;
-    color: var(--ink-soft);
   }
-  .foot-links a:hover { color: var(--pine); }
-  .foot small {
+  .colophon-top a:hover { text-decoration: underline; }
+  .colophon small {
     font-size: 12px;
     color: var(--muted);
     max-width: 82ch;
   }
 
-  @media (max-width: 780px) {
-    body { padding: 0 20px 64px; }
-    header.masthead { padding: 26px 0 16px; flex-wrap: wrap; }
-    .band, .band.hero {
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding: 34px 0;
+  /* =====================================================================
+     RESPONSIVE (MOBILE 390px COLLAPSE)
+     ===================================================================== */
+  @media (max-width: 1020px) {
+    .office-shell { grid-template-columns: minmax(0, 1fr); }
+    .index-rail {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: auto;
+      width: 100%;
+      border-right: 0;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding: 12px 18px 10px;
+      gap: 8px;
+      overflow: hidden;
     }
-    .hero-ellie { width: 120px; }
-    .ledger li { grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; }
-    .ledger-go { grid-column: 2; margin-top: 4px; }
-    summary { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; }
-    details p { margin-left: 0; }
+    .rail-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand-mark { margin-bottom: 0; }
+    .rail-loc { display: none; }
+    .rail-nav-heading,
+    .rail-bottom { display: none; }
+    .rail-nav {
+      flex-direction: row;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .rail-nav::-webkit-scrollbar { display: none; }
+    .rail-link {
+      grid-template-columns: auto auto;
+      gap: 5px;
+      padding: 5px 8px;
+      white-space: nowrap;
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+      flex-shrink: 0;
+    }
+    .rail-link.is-active {
+      border-left-color: transparent;
+      border-bottom-color: var(--pine);
+    }
+    .band { padding: 32px 18px 36px; }
+    .band--hero { padding-top: 20px; }
+    .band-head,
+    .hero-grid,
+    .research-split { grid-template-columns: 1fr; }
   }
 
-  @media print {
-    body { padding: 0; }
-    nav.nav { display: none; }
-    summary::after { content: none; }
+  @media (max-width: 720px) {
+    .pillars-grid,
+    .plates-pair,
+    .horizons-grid { grid-template-columns: 1fr; }
+    table.research-ledger thead { display: none; }
+    table.research-ledger,
+    table.research-ledger tbody,
+    table.research-ledger tr,
+    table.research-ledger td { display: block; width: 100%; }
+    table.research-ledger tr {
+      padding: 14px 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    table.research-ledger tr:last-child { border-bottom: 0; }
+    table.research-ledger td {
+      padding: 2px 0;
+      border: 0;
+    }
+    .rl-stage { text-align: left; margin-top: 6px; }
+    table.notes-table td { display: block; padding: 3px 0; border: 0; }
+    table.notes-table tr { display: block; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+    .nt-go { text-align: left; margin-top: 4px; }
   }
 </style>
 </head>
 <body>
-<!--
-  Most capital is allocated a long way from where it lands.
-  This is an attempt at the other direction.
--->
-<div class="canvas">
-  <header class="masthead">
-    <a class="wordmark" href="#top">
-      <span class="wordmark-dot" aria-hidden="true"></span>
-      Small Town Capital
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#systems">Systems</a>
-      <a href="#publications">Publications</a>
-      <a href="#principles">Principles</a>
-      <a href="https://benbrannen.com">Ben Brannen</a>
-    </nav>
-  </header>
+<div class="office-shell">
+  <!-- DIRECTION B STICKY LEFT NAVIGATION RAIL (IN DIRECTION A LEDGER PALETTE) -->
+  <aside class="index-rail" aria-label="Small Town Capital Index">
+    <div>
+      <a class="rail-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>
+          <span class="rail-wordmark">Small Town Capital</span>
+          <span class="rail-loc">Waynesboro, Georgia<br>LLC · In Formation</span>
+        </span>
+      </a>
 
-  <main id="top">
-    <section class="band hero">
-      <div class="hero-rail">
-        <img class="hero-ellie" src="assets/ellie.png" alt="Ellie, the Small Town Capital spaniel">
-        <div class="hero-place">
-          Waynesboro, Georgia<br>
-          Burke County
-        </div>
-      </div>
-      <div class="hero-main">
-        <h1>Options research, and the systems that run it.</h1>
-        <p>
-          Small Town Capital is Ben Brannen's private options research, software, and infrastructure operation in Waynesboro, Georgia. It runs as one organization across Windows, macOS, Arch Linux, Linux servers, and Raspberry Pis, connected by Tailscale and worked by Ben and a set of AI agents. Most of what it builds is for its own use.
-        </p>
-      </div>
-    </section>
+      <p class="rail-nav-heading">Office Index</p>
+      <nav class="rail-nav" aria-label="Section navigation">
+        <a class="rail-link is-active" href="#top"><span class="rail-num">01</span>Overview</a>
+        <a class="rail-link" href="#framework"><span class="rail-num">02</span>Four Areas</a>
+        <a class="rail-link" href="#current-work"><span class="rail-num">03</span>Today</a>
+        <a class="rail-link" href="#notes"><span class="rail-num">04</span>Field Notes</a>
+        <a class="rail-link" href="#future"><span class="rail-num">05</span>Ahead</a>
+      </nav>
+    </div>
 
-    <section class="band" id="systems">
-      <div class="rail-label">Organization &amp; systems</div>
-      <ol class="ledger">
-        <li>
-          <span class="ledger-no">01</span>
-          <div>
-            <h2>Market Command &amp; Research Desk</h2>
-            <p>A custom terminal for options, volatility, and equities, in the tradition of Bloomberg. It supports the desk's daily quantitative research. Both are built for internal use and are not for sale.</p>
-          </div>
-          <span class="ledger-go"><a href="https://benbrannen.com/blog/stc-os-arch-hyprland/">STC-OS &amp; Market Command &rarr;</a></span>
-        </li>
-        <li>
-          <span class="ledger-no">02</span>
-          <div>
-            <h2>STC-OS</h2>
-            <p>The desktop operating system on our Arch Linux machines, using Hyprland and built around Market Command. It is one part of the organization. The Windows, macOS, server, and Raspberry Pi machines run their own systems.</p>
-          </div>
-          <span class="ledger-go"><a href="https://benbrannen.com/blog/stc-os-arch-hyprland/">Arch Linux build &rarr;</a></span>
-        </li>
-        <li>
-          <span class="ledger-no">03</span>
-          <div>
-            <h2>Distributed Compute &amp; Hardware</h2>
-            <p>Local AI models run on an RTX 4090 and Tesla M40 cards. Herdr and Hermes coordinate agents across the fleet. Custom hardware includes Spark, a desk display; Merlin, a rack display; and STC Pocket, a handheld.</p>
-          </div>
-          <span class="ledger-go"><a href="https://benbrannen.com/blog/local-4090-forge/">Local AI &amp; fleet &rarr;</a></span>
-        </li>
-        <li>
-          <span class="ledger-no">04</span>
-          <div>
-            <h2>Civic Press</h2>
-            <p>The Liberty Street Journal publishes public-records reporting out of Waynesboro and Burke County.</p>
-          </div>
-          <span class="ledger-go"><a href="https://libertystreetjournal.com">libertystreetjournal.com &rarr;</a></span>
-        </li>
-        <li id="ventures">
-          <span class="ledger-no">05</span>
-          <div>
-            <h2>Ventures</h2>
-            <p>Self-serve verification tools: TieOut Catch-Up, PrePermit Radar, and FHIR Readiness Radar. They are built separately from the research desk and use none of its private market data.</p>
-          </div>
-          <span class="ledger-go"><a href="https://tieout.smalltowncap.com">TieOut &middot; PrePermit &middot; FHIR &rarr;</a></span>
-        </li>
-      </ol>
-    </section>
-
-    <section class="band" id="publications">
-      <div class="rail-label">Reading room</div>
-      <ul class="pub-list">
-        <li>
-          <div class="pub-head">
-            <a class="pub-title" href="https://libertystreetjournal.com">The Liberty Street Journal</a>
-            <span class="pub-kind">Local paper</span>
-          </div>
-          <p class="pub-desc">Burke County civic reporting, public records, and municipal budgets out of Waynesboro.</p>
-        </li>
-        <li>
-          <div class="pub-head">
-            <a class="pub-title" href="https://radar.smalltowncap.com/gridsouth" target="_blank" rel="noopener noreferrer">Grid South</a>
-            <span class="pub-kind">Broadsheet</span>
-          </div>
-          <p class="pub-desc">Power, land, and county filings across the Southeast.</p>
-        </li>
-        <li>
-          <div class="pub-head">
-            <a class="pub-title" href="https://apps.smalltowncap.com/dispatch" target="_blank" rel="noopener noreferrer">Small Town Dispatch</a>
-            <span class="pub-kind">Dispatch</span>
-          </div>
-          <p class="pub-desc">Notes from the studio.</p>
-        </li>
-        <li>
-          <div class="pub-head">
-            <a class="pub-title" href="/guides/">Public-record field guides</a>
-            <span class="pub-kind">Field guides</span>
-          </div>
-          <p class="pub-desc">Southeast county land, used-car safety, and small-business contract guides.</p>
-        </li>
-        <li>
-          <div class="pub-head">
-            <span class="pub-title" style="cursor:default;">Also from the studio</span>
-            <span class="pub-kind">Tools</span>
-          </div>
-          <div class="also-links">
-            <a href="https://fhir.smalltowncap.com" target="_blank" rel="noopener noreferrer">FHIR Readiness Radar</a>
-            <a href="https://apps.smalltowncap.com/hoa" target="_blank" rel="noopener noreferrer">HOA Packet X-Ray</a>
-            <a href="https://apps.smalltowncap.com/land" target="_blank" rel="noopener noreferrer">LandXRay</a>
-            <a href="https://apps.smalltowncap.com/solar" target="_blank" rel="noopener noreferrer">SolarQuote X-Ray</a>
-            <a href="https://apps.smalltowncap.com/auto" target="_blank" rel="noopener noreferrer">AutoXRay</a>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="band" id="principles">
-      <div class="rail-label">Principles</div>
-      <div class="principles">
-        <details open>
-          <summary><span class="no">01</span><span>Built for use</span></summary>
-          <p>Market Command and STC-OS exist because the desk needed them. Daily use decides what gets fixed and what gets built next.</p>
-        </details>
-        <details>
-          <summary><span class="no">02</span><span>Clear separation</span></summary>
-          <p>The research desk, the newspaper, and the ventures do different work. Private market data stays with the desk and does not go into venture products.</p>
-        </details>
-        <details>
-          <summary><span class="no">03</span><span>No outside money</span></summary>
-          <p>Small Town Capital LLC does not manage money for others, give investment advice, or offer securities. Software tools are informational only.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="band last" id="contact">
-      <div class="rail-label">Contact</div>
-      <div class="contact-copy">
-        <p>Small Town Capital LLC, Waynesboro, Burke County, Georgia.</p>
-        <p>Correspondence by introduction for now. Ben Brannen writes about what we are building at <a href="https://benbrannen.com">benbrannen.com</a>.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="foot-top">
-      <span>Small Town Capital LLC · Waynesboro, Georgia · Bird Dog Capital of the World</span>
-      <div class="foot-links">
-        <a href="https://benbrannen.com">benbrannen.com</a>
-        <a href="https://libertystreetjournal.com">libertystreetjournal.com</a>
+    <div class="rail-bottom">
+      <div class="rail-meta">
+        <strong>Waynesboro, GA</strong>
+        33.0899° N · 82.0157° W<br>
+        Private · No Outside Capital<br>
+        <a href="https://benbrannen.com">Founder's workshop &rarr;</a>
       </div>
     </div>
-    <small>Small Town Capital LLC does not manage money for others, give investment advice, or offer securities. Software tools are informational only.</small>
-  </footer>
-</div>
+  </aside>
 
-<script>
-  window.addEventListener("beforeprint", function () {
-    document.querySelectorAll("details").forEach(function (d) { d.open = true; });
-  });
-</script>
+  <!-- DIRECTION A GEORGIA CAPITAL LEDGER CANVAS -->
+  <main class="ledger-canvas" id="top">
+    <!-- 01. HERO -->
+    <section class="band band--hero">
+      <div class="press-top-bar">
+        <span><strong>+ Small Town Capital LLC</strong> · Private Georgia Company</span>
+        <span>Waynesboro, Burke County, Georgia</span>
+        <span>33.0899° N, 82.0157° W +</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <span class="specimen"><span class="swatch swatch--pine"></span>01 / SMALL TOWN CAPITAL LLC</span>
+          <h1 class="hero-h1">Building a long-term investment office from a small town in Georgia.</h1>
+          <div class="ledger-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="hero-prose">
+            <p>
+              Small Town Capital LLC is a Georgia company being built around capital, technology, and long-term ownership.
+            </p>
+            <p>
+              Right now, the work is personal. I manage my own capital, build the systems I use to study markets, and pay attention to the businesses and places I may eventually want to help own in Waynesboro and across Georgia.
+            </p>
+          </div>
+          <div class="hero-thesis">
+            The first investment is in the system itself.
+          </div>
+        </div>
+
+        <aside class="hero-folio" aria-label="Company summary">
+          <div class="folio-bar"><span>WAYNESBORO LEDGER</span><span>IN FORMATION</span></div>
+          <div class="folio-crest">
+            <img src="assets/ellie.png" alt="Ellie, the Small Town Capital spaniel emblem">
+            <span>Small Town Capital LLC</span>
+          </div>
+          <ul class="folio-specs">
+            <li><small>Domicile</small><strong>Georgia LLC</strong></li>
+            <li><small>Place</small><strong>Waynesboro, Burke Co.</strong></li>
+            <li><small>Coordinates</small><strong>33.0899° N, 82.0157° W</strong></li>
+            <li><small>Capital</small><strong>Personal Only</strong></li>
+            <li><small>Outside Fund</small><strong>None</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. FOUR CONNECTED AREAS -->
+    <section class="band" id="framework">
+      <div class="band-head">
+        <div>
+          <span class="specimen"><span class="swatch swatch--gold"></span>02 / FOUR CONNECTED AREAS</span>
+          <h2 class="band-title">Capital, Systems, Implementation, and Place</h2>
+        </div>
+        <p class="band-summary">
+          Small Town Capital is not currently an active fund and does not manage outside capital. It is being organized around four connected disciplines that reinforce one another over time.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar">
+          <div class="pillar-bar"><span class="pillar-num">01 · CAPITAL</span><span class="pillar-status pillar-status--active">Active · Personal</span></div>
+          <div class="pillar-vis">
+            <svg viewBox="0 0 280 84" role="img" aria-label="Compounding horizon curve schematic">
+              <line x1="8" y1="66" x2="272" y2="66" stroke="#D6D0C2" stroke-width="1"/>
+              <line x1="8" y1="39" x2="272" y2="39" stroke="#D6D0C2" stroke-width="0.8" stroke-dasharray="3 3"/>
+              <line x1="8" y1="14" x2="272" y2="14" stroke="#D6D0C2" stroke-width="0.8" stroke-dasharray="3 3"/>
+              <path d="M12,62 C68,60 128,52 180,35 C214,23 242,15 268,12" fill="none" stroke="#1E3A2F" stroke-width="2.2"/>
+              <path d="M12,62 C68,60 128,52 180,35 C214,23 242,15 268,12 L268,66 L12,66 Z" fill="#1E3A2F" opacity="0.08"/>
+              <circle cx="180" cy="35" r="3.5" fill="#A98643"/>
+              <circle cx="268" cy="12" r="3.5" fill="#1E3A2F"/>
+              <text x="12" y="79" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#616763">PERSONAL CAPITAL · LONG-DATED HORIZON · COMPOUNDING</text>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Capital</h3>
+            <p>Personal investing, market research, options strategies, long-term ownership, and the daily habits required to compound capital steadily over time.</p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-bar"><span class="pillar-num">02 · SYSTEMS</span><span class="pillar-status pillar-status--active">Active · Internal</span></div>
+          <div class="pillar-vis">
+            <svg viewBox="0 0 280 84" role="img" aria-label="Distributed STC-OS and Market Command systems schematic">
+              <rect x="10" y="13" width="66" height="44" fill="#FBF9F4" stroke="#1E3A2F" stroke-width="1.3"/>
+              <text x="43" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#1E3A2F">ROOT</text>
+              <text x="43" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#616763">DATA PIPE</text>
+              <line x1="76" y1="35" x2="104" y2="35" stroke="#A98643" stroke-width="1.5"/>
+              <rect x="104" y="9" width="76" height="52" fill="#1E3A2F"/>
+              <text x="142" y="32" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#F6F3EB">STC-OS</text>
+              <text x="142" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#C9A96E">MARKET CMD</text>
+              <line x1="180" y1="35" x2="206" y2="35" stroke="#A98643" stroke-width="1.5"/>
+              <rect x="206" y="13" width="64" height="44" fill="#FBF9F4" stroke="#1E3A2F" stroke-width="1.3"/>
+              <text x="238" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#1E3A2F">LOCAL AI</text>
+              <text x="238" y="47" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#616763">4090 / M40</text>
+              <text x="10" y="79" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#616763">PRIVATE TAILSCALE MESH · INTERNAL RESEARCH DESK</text>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Systems</h3>
+            <p>STC-OS, Market Command, local AI, distributed agents, technical infrastructure, and the research tools being built to support better decisions.</p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-bar"><span class="pillar-num">03 · IMPLEMENTATION</span><span class="pillar-status pillar-status--future">Future Capability</span></div>
+          <div class="pillar-vis">
+            <svg viewBox="0 0 280 84" role="img" aria-label="Future technical implementation workflow schematic">
+              <rect x="10" y="15" width="74" height="40" fill="#FBF9F4" stroke="#A98643" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="47" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="#151816">WORKFLOWS</text>
+              <text x="47" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#616763">LOCAL AI</text>
+              <line x1="84" y1="35" x2="103" y2="35" stroke="#A98643" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <rect x="103" y="15" width="74" height="40" fill="#FBF9F4" stroke="#A98643" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="140" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="#151816">DASHBOARDS</text>
+              <text x="140" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#616763">BI &amp; DATA</text>
+              <line x1="177" y1="35" x2="196" y2="35" stroke="#A98643" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <rect x="196" y="15" width="74" height="40" fill="#FBF9F4" stroke="#A98643" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="233" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="#151816">SYSTEMS</text>
+              <text x="233" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#616763">OPERATIONS</text>
+              <text x="10" y="79" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#616763">IN FORMATION · PUBLIC ONLY WHEN REAL WORK EXISTS</text>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Implementation</h3>
+            <p>A possible future arm for practical technical implementation with selected small teams: local AI workflows, internal research desks, automation, dashboards, and infrastructure. Not an active consulting business today.</p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-bar"><span class="pillar-num">04 · PLACE</span><span class="pillar-status">Long-Term Study</span></div>
+          <div class="pillar-vis">
+            <svg viewBox="0 0 280 84" role="img" aria-label="Waynesboro Burke County Georgia survey grid schematic">
+              <line x1="10" y1="21" x2="270" y2="21" stroke="#D6D0C2" stroke-width="0.8"/>
+              <line x1="10" y1="47" x2="270" y2="47" stroke="#D6D0C2" stroke-width="0.8"/>
+              <line x1="88" y1="8" x2="88" y2="62" stroke="#D6D0C2" stroke-width="0.8"/>
+              <line x1="186" y1="8" x2="186" y2="62" stroke="#D6D0C2" stroke-width="0.8"/>
+              <circle cx="136" cy="34" r="18" fill="none" stroke="#1E3A2F" stroke-width="1.2"/>
+              <circle cx="136" cy="34" r="4" fill="#A98643"/>
+              <line x1="136" y1="10" x2="136" y2="58" stroke="#1E3A2F" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <line x1="110" y1="34" x2="162" y2="34" stroke="#1E3A2F" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <text x="164" y="32" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="#1E3A2F">WAYNESBORO</text>
+              <text x="164" y="44" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#616763">BURKE COUNTY, GA</text>
+              <text x="10" y="79" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#616763">LOCAL BUSINESSES · REAL ESTATE · CIVIC STUDY</text>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3>Place</h3>
+            <p>Waynesboro, Georgia. Studying local businesses, real estate, and civic realities around the longer-term idea that patient capital should help build durable and useful things in the community.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. CURRENT WORK (DIRECTION B RESEARCH TABLE + DIRECTION A PHOTO PLATES) -->
+    <section class="band" id="current-work">
+      <div class="band-head">
+        <div>
+          <span class="specimen"><span class="swatch swatch--pine"></span>03 / CURRENT OPERATING RECORD</span>
+          <h2 class="band-title">What Exists Today</h2>
+        </div>
+        <p class="band-summary">
+          A plain ledger of what is built, running, and studied right now, kept separate from longer-term ambitions.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="research-ledger">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Workstream</th>
+              <th>Current Reality</th>
+              <th style="text-align:right;">Stage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rl-no">01</td>
+              <td class="rl-name">Personal Capital &amp; Options Research</td>
+              <td class="rl-desc">Managing personal public-market capital with a longer-term horizon: studying companies, screening options chains, and managing longer-dated calls and diagonal positions.</td>
+              <td class="rl-stage">Active</td>
+            </tr>
+            <tr>
+              <td class="rl-no">02</td>
+              <td class="rl-name">STC-OS &amp; Market Command</td>
+              <td class="rl-desc">A custom Arch Linux and Hyprland desktop built around a native keyboard-driven terminal (<code>stc-mc</code>) fed by clean daily market snapshots from a dedicated server.</td>
+              <td class="rl-stage">In Use</td>
+            </tr>
+            <tr>
+              <td class="rl-no">03</td>
+              <td class="rl-name">Local AI &amp; Computing Infrastructure</td>
+              <td class="rl-desc">Private local hardware (RTX 4090 workstation, dual Tesla M40 open-air bench, synced Linux machines) connected over Tailscale for research tooling, local models, and software builds.</td>
+              <td class="rl-stage">Developing</td>
+            </tr>
+            <tr>
+              <td class="rl-no">04</td>
+              <td class="rl-name">Waynesboro &amp; Burke County Study</td>
+              <td class="rl-desc">Ongoing local study of operating businesses, property, and public records in Burke County before ever deploying capital locally.</td>
+              <td class="rl-stage">Studying</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="plates-pair">
+        <figure class="plate">
+          <div class="plate-bar"><span>FIG. 01 / THE DESK</span><span>WAYNESBORO, GA</span></div>
+          <img src="assets/stc-desk-clean.jpg" alt="Small Town Capital desk in Waynesboro with ultrawide Hunter Green Ellie wallpaper monitor, Alfred laptop running STC-OS, mechanical keyboard, and Ghost workstation behind">
+          <figcaption>The working desk in Waynesboro: STC ultrawide monitor, Alfred laptop running STC-OS, and Ghost workstation behind.</figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="plate-bar"><span>FIG. 02 / MARKET COMMAND</span><span>INTERNAL RESEARCH DESK</span></div>
+          <img src="assets/stc-market-command-live.jpg" alt="Live tiled STC-OS desktop displaying Market Command candlestick chart with implied 1-sigma cone, macro board, and options chain in Hunter Green">
+          <figcaption>Live Market Command capture on STC-OS: candlestick chart with implied 1-sigma cone, daily macro board, and options chain.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04. FIELD NOTES & FOUNDER'S WORKSHOP (DIRECTION B RESEARCH SPLIT) -->
+    <section class="band" id="notes">
+      <div class="band-head">
+        <div>
+          <span class="specimen"><span class="swatch swatch--ink"></span>04 / FIELD NOTES &amp; WORKSHOP</span>
+          <h2 class="band-title">Research Notes &amp; Operating Record</h2>
+        </div>
+        <p class="band-summary">
+          Selected technical and investing notes behind the company live in the founder's workshop; dedicated Small Town Capital research notes will be published here as the work warrants.
+        </p>
+      </div>
+
+      <div class="research-split">
+        <table class="notes-table">
+          <tbody>
+            <tr>
+              <td class="nt-date">Dec 2026</td>
+              <td>
+                <a class="nt-title" href="https://benbrannen.com/blog/stc-os-arch-hyprland/">STC-OS: A Different Approach to Financial Software</a>
+                <p class="nt-desc">Moving Market Command out of the browser and directly into a custom Arch Linux and Hyprland desktop.</p>
+              </td>
+              <td class="nt-go">Workshop &rarr;</td>
+            </tr>
+            <tr>
+              <td class="nt-date">Jul 2026</td>
+              <td>
+                <a class="nt-title" href="https://benbrannen.com/blog/how-i-think-about-leaps-and-diagonal-calls/">How I Think About LEAPs and Diagonal Calls</a>
+                <p class="nt-desc">Long-dated calls, short-call financing, and avoiding the trap of capping the upside you bought.</p>
+              </td>
+              <td class="nt-go">Workshop &rarr;</td>
+            </tr>
+            <tr>
+              <td class="nt-date">Dec 2026</td>
+              <td>
+                <a class="nt-title" href="https://benbrannen.com/blog/local-4090-forge/">1,188 Web Pages Overnight on One RTX 4090</a>
+                <p class="nt-desc">Measured local inference throughput, VRAM ceilings, and where automated grading stops on private hardware.</p>
+              </td>
+              <td class="nt-go">Workshop &rarr;</td>
+            </tr>
+            <tr>
+              <td class="nt-date">Forthcoming</td>
+              <td>
+                <span class="nt-title" style="color:var(--muted);cursor:default;">Small Town Capital Field Notes</span>
+                <p class="nt-desc">Original notes on markets, systems, and local Georgia study will appear here over time.</p>
+              </td>
+              <td class="nt-go" style="color:var(--muted);">In Formation</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <aside class="founder-card">
+          <div class="founder-card-bar">Founder's Workshop</div>
+          <div class="founder-card-body">
+            <h3>Built by Ben Brannen</h3>
+            <p>
+              Small Town Capital is forming around Ben Brannen's ongoing work in investing, software, and hardware.
+            </p>
+            <p>
+              For the hands-on operating record behind the company, including STC-OS, Market Command, technical builds, civic research, and experiments, visit benbrannen.com.
+            </p>
+            <a class="btn-pine" href="https://benbrannen.com">Open benbrannen.com &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05. FUTURE & COLOPHON -->
+    <section class="band band--last" id="future">
+      <div class="band-head">
+        <div>
+          <span class="specimen"><span class="swatch swatch--gold"></span>05 / WHERE THIS COULD GO</span>
+          <h2 class="band-title">Building Toward a Permanent Office</h2>
+        </div>
+        <p class="band-summary">
+          Public markets and internal systems come first. Everything else is earned slowly through real work.
+        </p>
+      </div>
+
+      <div class="future-prose">
+        <p>
+          Over time, Small Town Capital is being built toward a private office combining elements of a disciplined investment desk and a small family office. Investing in public markets and refining the software behind those decisions are the active foundation today.
+        </p>
+        <p>
+          As those systems mature, the company may selectively apply practical technical implementation for small teams where there is concrete work worth doing. Over a longer horizon, the goal is to broaden from public markets into private businesses and real estate, helping support durable businesses that contribute to Waynesboro's long-term prosperity.
+        </p>
+        <p>
+          For now, Small Town Capital is an ongoing build, and there is no rush to pretend later chapters are already written.
+        </p>
+      </div>
+
+      <div class="horizons-grid">
+        <div class="horizon">
+          <small>Phase 01 · Now</small>
+          <strong>Capital &amp; Systems</strong>
+          <span>Compounding personal capital while sharpening STC-OS, Market Command, and private research infrastructure.</span>
+        </div>
+        <div class="horizon">
+          <small>Phase 02 · Future Capability</small>
+          <strong>Selective Implementation</strong>
+          <span>Applying proven internal systems to real operational problems once there is genuine work to show.</span>
+        </div>
+        <div class="horizon">
+          <small>Phase 03 · Long Horizon</small>
+          <strong>Local Ownership</strong>
+          <span>Patiently expanding into durable private businesses and real estate rooted in Waynesboro and Georgia.</span>
+        </div>
+      </div>
+
+      <footer class="colophon">
+        <div class="colophon-top">
+          <span>Small Town Capital LLC · Waynesboro, Georgia</span>
+          <a href="https://benbrannen.com">Built by Ben Brannen · Founder's workshop (benbrannen.com)</a>
+        </div>
+        <small>
+          Small Town Capital LLC is a private Georgia company building toward a long-term investment office across capital, systems, implementation, and place. It is not an active investment fund, does not manage outside capital, does not offer investment advice, and does not solicit investors. Correspondence by introduction.
+        </small>
+      </footer>
+    </section>
+  </main>
+</div>
 </body>
 </html>
