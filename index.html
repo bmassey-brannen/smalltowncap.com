@@ -505,7 +505,7 @@
   /* =====================================================================
      03. CURRENT WORK (DIRECTION B RESEARCH TABLE + DIRECTION A PLATES)
      ===================================================================== */
-  .table-wrap { overflow-x: auto; margin-bottom: 28px; }
+  .table-wrap { overflow-x: auto; margin-bottom: 0; }
   table.research-ledger {
     width: 100%;
     border-collapse: collapse;
@@ -846,6 +846,276 @@
     max-width: 82ch;
   }
 
+
+  /* =====================================================================
+     04. SYSTEMS IN USE (OPERATING RECORD VISUAL GALLERY + THEME SWITCHER)
+     ===================================================================== */
+  .theme-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 18px;
+    padding: 12px 16px;
+    margin-bottom: 26px;
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+  }
+  .theme-toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-toolbar-label {
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-body);
+    font: 700 10px/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .theme-btn:hover {
+    border-color: var(--pine);
+    color: var(--pine);
+  }
+  .theme-btn.is-active {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #F6F3EB;
+  }
+  .theme-chip {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.28);
+    flex-shrink: 0;
+  }
+  .theme-toolbar-note {
+    font: 400 11px/1.4 var(--mono);
+    color: var(--muted);
+  }
+
+  .sys-chapter {
+    margin-bottom: 34px;
+  }
+  .sys-chapter:last-child {
+    margin-bottom: 0;
+  }
+  .sys-chapter-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    padding-bottom: 9px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sys-chapter-head h3 {
+    margin: 0;
+    font: 600 19px/1.25 var(--serif);
+    color: var(--ink);
+  }
+  .sys-chapter-head span {
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+
+  .sys-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .sys-plate {
+    margin: 0;
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+    display: flex;
+    flex-direction: column;
+  }
+  .sys-plate--lead {
+    margin-bottom: 18px;
+  }
+  .sys-plate-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--tint);
+    border-bottom: 1px solid var(--rule);
+    font: 700 10px/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pine);
+  }
+  .sys-plate-meta {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .sys-shot-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #11231C;
+    cursor: zoom-in;
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .sys-shot-btn img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 760;
+    object-fit: cover;
+    display: block;
+    transition: opacity 140ms ease;
+  }
+  .sys-shot-btn:hover img {
+    opacity: 0.94;
+  }
+  .sys-plate figcaption {
+    padding: 12px 14px 14px;
+    font: 400 13.5px/1.55 var(--sans);
+    color: var(--ink-body);
+  }
+  .sys-plate figcaption strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Compact Mobile Companion Strip */
+  .mobile-companion-card {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1.5px solid var(--rule-strong);
+  }
+  .mobile-companion-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 20px;
+    padding: 18px;
+    align-items: center;
+  }
+  .mobile-companion-copy h4 {
+    margin: 0 0 8px;
+    font: 600 18px/1.25 var(--serif);
+    color: var(--ink);
+  }
+  .mobile-companion-copy p {
+    margin: 0 0 10px;
+    font: 400 14px/1.6 var(--sans);
+    color: var(--ink-body);
+  }
+  .mobile-companion-copy small {
+    font: 500 10.5px/1.45 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mobile-frames {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .mobile-frame {
+    margin: 0;
+    border: 1px solid var(--rule-strong);
+    background: #11231C;
+  }
+  .mobile-frame button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .mobile-frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 390 / 680;
+    object-fit: cover;
+  }
+  .mobile-frame figcaption {
+    padding: 7px 9px;
+    background: var(--tint);
+    border-top: 1px solid var(--rule);
+    font: 700 9.5px/1.2 var(--mono);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--pine);
+  }
+
+  /* Lightbox Dialog */
+  dialog.sys-lightbox {
+    width: min(94vw, 1280px);
+    max-width: 1280px;
+    padding: 0;
+    border: 1.5px solid var(--pine);
+    background: var(--card);
+    color: var(--ink);
+  }
+  dialog.sys-lightbox::backdrop {
+    background: rgba(17, 35, 28, 0.82);
+  }
+  .lb-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--pine);
+    color: #F6F3EB;
+    font: 700 10.5px/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .lb-close {
+    border: 1px solid rgba(246,243,235,0.4);
+    background: transparent;
+    color: #F6F3EB;
+    padding: 4px 9px;
+    font: 700 10px/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .lb-img-wrap {
+    background: #11231C;
+    display: flex;
+    justify-content: center;
+    max-height: 76vh;
+    overflow: auto;
+  }
+  .lb-img-wrap img {
+    max-width: 100%;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+  }
+  .lb-caption {
+    padding: 12px 16px;
+    font: 400 14px/1.55 var(--sans);
+    color: var(--ink-body);
+    border-top: 1px solid var(--rule);
+  }
+
   /* =====================================================================
      RESPONSIVE (MOBILE 390px COLLAPSE)
      ===================================================================== */
@@ -905,6 +1175,8 @@
   @media (max-width: 720px) {
     .pillars-grid,
     .plate-feature-body,
+    .sys-grid-2,
+    .mobile-companion-body,
     .horizons-grid { grid-template-columns: 1fr; }
     .plate-feature-media {
       border-right: 0;
@@ -949,8 +1221,9 @@
         <a class="rail-link is-active" href="#top"><span class="rail-num">01</span>Overview</a>
         <a class="rail-link" href="#framework"><span class="rail-num">02</span>Four Areas</a>
         <a class="rail-link" href="#current-work"><span class="rail-num">03</span>Today</a>
-        <a class="rail-link" href="#notes"><span class="rail-num">04</span>Field Notes</a>
-        <a class="rail-link" href="#future"><span class="rail-num">05</span>Ahead</a>
+        <a class="rail-link" href="#systems-in-use"><span class="rail-num">04</span>Systems</a>
+        <a class="rail-link" href="#notes"><span class="rail-num">05</span>Field Notes</a>
+        <a class="rail-link" href="#future"><span class="rail-num">06</span>Ahead</a>
       </nav>
     </div>
 
@@ -1160,32 +1433,102 @@
           </tbody>
         </table>
       </div>
+    </section>
 
-      <figure class="plate-feature">
-        <div class="plate-bar"><span>FIG. 01 / MARKET COMMAND</span><span>INTERNAL RESEARCH ENVIRONMENT</span></div>
-        <div class="plate-feature-body">
-          <div class="plate-feature-media">
-            <img src="/assets/stc-market-command-clean.jpg" alt="Market Command internal analytical chart displaying historical equity price action and implied range study in Hunter Green">
-          </div>
-          <figcaption class="plate-feature-note">
-            <div>
-              <span class="plate-feature-kicker">Internal Tooling</span>
-              <h3>Market Command</h3>
-              <p>A purpose-built analytical environment for equity price study, options evaluation, and long-dated position research. Built inside STC-OS for private internal use.</p>
-            </div>
-            <div class="plate-feature-foot">
-              Technical notes live in the <a href="https://benbrannen.com/blog/stc-os-arch-hyprland/">founder's workshop &rarr;</a>
-            </div>
-          </figcaption>
+
+    <!-- 04. SYSTEMS IN USE (FOCUSED HOMEPAGE TRIO: MARKET COMMAND, CHART, INSTRUMENT FOUNDRY) -->
+    <section class="band" id="systems-in-use">
+      <div class="band-head">
+        <div>
+          <span class="specimen"><span class="swatch swatch--pine"></span>04 / SYSTEMS IN USE</span>
+          <h2 class="band-title">Systems Behind the Office</h2>
         </div>
+        <p class="band-summary">
+          Core internal research tools built inside STC-OS for public-market study and options analysis. Every view below uses public market data; no brokerage accounts, private positions, or internal network details are shown.
+        </p>
+      </div>
+
+      <div class="theme-toolbar" role="region" aria-label="Synchronized STC-OS theme preview switcher">
+        <div class="theme-toolbar-left">
+          <span class="theme-toolbar-label">Synchronized Theme</span>
+          <button type="button" class="theme-btn is-active" data-stc-theme="hunter-green" aria-pressed="true">
+            <span class="theme-chip" style="background:linear-gradient(135deg,#1E3A2F 55%,#C6A25A 55%);"></span>Hunter Green
+          </button>
+          <button type="button" class="theme-btn" data-stc-theme="jade-horse" aria-pressed="false">
+            <span class="theme-chip" style="background:linear-gradient(135deg,#142620 55%,#8BCBB1 55%);"></span>Jade Horse
+          </button>
+          <button type="button" class="theme-btn" data-stc-theme="bloomberg" aria-pressed="false">
+            <span class="theme-chip" style="background:linear-gradient(135deg,#0A0A0A 55%,#FB8B1E 55%);"></span>Bloomberg Amber
+          </button>
+        </div>
+        <span class="theme-toolbar-note">Switching updates synchronized desktop modules together · Click any plate to enlarge</span>
+      </div>
+
+      <figure class="sys-plate sys-plate--lead">
+        <div class="sys-plate-bar">
+          <span>01 / MARKET COMMAND · SUPER+M · DEMO RENDER</span>
+          <span class="sys-plate-meta" data-theme-label="all">DEMO RENDER · THEME: HUNTER GREEN</span>
+        </div>
+        <button type="button" class="sys-shot-btn" data-lightbox-trigger
+          data-title="01 / Market Command (Super+M · Demo render)"
+          data-caption="Demo render of the Super+M command bar summoned at the top of the desktop, opening a public SPY call chain alongside a broad cross-asset market snapshot.">
+          <img src="/assets/systems/01-market-command-hunter-green.webp"
+            data-src-hunter-green="/assets/systems/01-market-command-hunter-green.webp"
+            data-src-jade-horse="/assets/systems/01-market-command-jade-horse.webp"
+            data-src-bloomberg="/assets/systems/01-market-command-bloomberg.webp"
+            alt="Demo render of STC-OS Super+M Market Command bar over synchronized SPY call chain and cross-asset market tables">
+        </button>
+        <figcaption>
+          <strong>Market Command (Demo render):</strong> Pressing Super+M summons a hidden command bar at the top of the desktop. Entering a symbol and function opens linked views: here, a public SPY call chain beside a cross-asset market snapshot.
+        </figcaption>
       </figure>
+
+      <div class="sys-grid-2">
+        <figure class="sys-plate">
+          <div class="sys-plate-bar">
+            <span>02 / CHART · SPY</span>
+            <span class="sys-plate-meta" data-theme-label="all">THEME: HUNTER GREEN</span>
+          </div>
+          <button type="button" class="sys-shot-btn" data-lightbox-trigger
+            data-title="02 / Chart (SPY Public Bars + 1σ Cone)"
+            data-caption="Daily SPY candlestick bars, 20- and 50-day moving averages, volume, and a 30-day one-sigma implied move cone rendered from public market data.">
+            <img src="/assets/systems/02-chart-spy-hunter-green.webp"
+              data-src-hunter-green="/assets/systems/02-chart-spy-hunter-green.webp"
+              data-src-jade-horse="/assets/systems/02-chart-spy-jade-horse.webp"
+              data-src-bloomberg="/assets/systems/02-chart-spy-bloomberg.webp"
+              alt="Market Command SPY candlestick chart with moving averages, volume histogram, and 30-day one-sigma implied range cone">
+          </button>
+          <figcaption>
+            <strong>Chart (SPY):</strong> Clean public-market price action with moving averages, volume, and a 30-day one-sigma implied range cone calculated from current options volatility.
+          </figcaption>
+        </figure>
+
+        <figure class="sys-plate">
+          <div class="sys-plate-bar">
+            <span>03 / INSTRUMENT FOUNDRY</span>
+            <span class="sys-plate-meta" data-theme-label="all">THEME: HUNTER GREEN</span>
+          </div>
+          <button type="button" class="sys-shot-btn" data-lightbox-trigger
+            data-title="03 / Instrument Foundry (Multi-View Research Surface)"
+            data-caption="Five core research surfaces in one frame: Quote Strip, cross-asset Market Pulse, Volatility Lens (IV skew and term structure), quarterly Fundamentals, and public market News.">
+            <img src="/assets/systems/03-foundry-hunter-green.webp"
+              data-src-hunter-green="/assets/systems/03-foundry-hunter-green.webp"
+              data-src-jade-horse="/assets/systems/03-foundry-jade-horse.webp"
+              data-src-bloomberg="/assets/systems/03-foundry-bloomberg.webp"
+              alt="Instrument Foundry workspace combining Quote Strip, Market Pulse, Volatility Lens, AAPL Fundamentals, and News wire">
+          </button>
+          <figcaption>
+            <strong>Instrument Foundry:</strong> Five core research surfaces in one frame: Quote Strip, cross-asset Market Pulse, Volatility Lens, quarterly Fundamentals, and public market News.
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- 04. FIELD NOTES & FOUNDER'S WORKSHOP (DIRECTION B RESEARCH SPLIT) -->
     <section class="band" id="notes">
       <div class="band-head">
         <div>
-          <span class="specimen"><span class="swatch swatch--ink"></span>04 / FIELD NOTES &amp; WORKSHOP</span>
+          <span class="specimen"><span class="swatch swatch--ink"></span>05 / FIELD NOTES &amp; WORKSHOP</span>
           <h2 class="band-title">Research Notes &amp; Operating Record</h2>
         </div>
         <p class="band-summary">
@@ -1251,7 +1594,7 @@
     <section class="band band--last" id="future">
       <div class="band-head">
         <div>
-          <span class="specimen"><span class="swatch swatch--gold"></span>05 / WHERE THIS COULD GO</span>
+          <span class="specimen"><span class="swatch swatch--gold"></span>06 / WHERE THIS COULD GO</span>
           <h2 class="band-title">Building Toward a Permanent Office</h2>
         </div>
         <p class="band-summary">
@@ -1301,5 +1644,77 @@
     </section>
   </main>
 </div>
+
+<dialog class="sys-lightbox" id="sysLightbox" aria-label="Full resolution system preview">
+  <div class="lb-bar">
+    <span id="lbTitle">System View</span>
+    <button type="button" class="lb-close" id="lbClose">Close · Esc</button>
+  </div>
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+  </div>
+  <div class="lb-caption" id="lbCaption"></div>
+</dialog>
+
+<script>
+(() => {
+  const labels = {
+    "hunter-green": "HUNTER GREEN",
+    "jade-horse": "JADE HORSE",
+    "bloomberg": "BLOOMBERG AMBER"
+  };
+  const buttons = Array.from(document.querySelectorAll("[data-stc-theme]"));
+  const themeImgs = Array.from(document.querySelectorAll("img[data-src-hunter-green]"));
+
+  function applyTheme(theme) {
+    buttons.forEach(btn => {
+      const active = btn.dataset.stcTheme === theme;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    themeImgs.forEach(img => {
+      const key = "src" + theme.split("-").map(s => s[0].toUpperCase() + s.slice(1)).join("");
+      if (img.dataset[key]) img.src = img.dataset[key];
+    });
+    document.querySelectorAll('[data-theme-label="all"]').forEach(el => {
+      const prefix = el.textContent.includes("DEMO RENDER") ? "DEMO RENDER · " : "";
+      el.textContent = prefix + "THEME: " + labels[theme];
+    });
+  }
+
+  buttons.forEach(btn => btn.addEventListener("click", () => applyTheme(btn.dataset.stcTheme)));
+
+  const dlg = document.getElementById("sysLightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+  const lbCaption = document.getElementById("lbCaption");
+  document.querySelectorAll("[data-lightbox-trigger]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbTitle.textContent = btn.dataset.title || "System View";
+      lbCaption.textContent = btn.dataset.caption || "";
+      dlg.showModal();
+    });
+  });
+  document.getElementById("lbClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  // Sticky rail scroll-spy
+  const railLinks = Array.from(document.querySelectorAll(".rail-nav .rail-link"));
+  const sections = railLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const id = "#" + visible.target.id;
+      railLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === id));
+    }, { rootMargin: "-15% 0px -65% 0px", threshold: [0.05, 0.25] });
+    sections.forEach(s => io.observe(s));
+  }
+})();
+</script>
+
 </body>
 </html>
