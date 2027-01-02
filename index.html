@@ -1164,15 +1164,17 @@
     .rail-bottom { display: none; }
     .rail-nav {
       flex-direction: row;
-      gap: 4px;
-      overflow-x: auto;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      overflow-x: visible;
       scrollbar-width: none;
     }
     .rail-nav::-webkit-scrollbar { display: none; }
     .rail-link {
       grid-template-columns: auto auto;
-      gap: 5px;
-      padding: 5px 8px;
+      gap: 4px;
+      padding: 4px 6px;
+      font-size: 11px;
       white-space: nowrap;
       border-left: 0;
       border-bottom: 2px solid transparent;
